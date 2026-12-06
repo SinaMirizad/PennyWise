@@ -41,9 +41,4 @@ The technical complexity of PennyWise is demonstrated across both backend archit
 - `static/tracker/js/dashboard.js`: Frontend application logic executing `fetch` calls, CSRF header handling, Chart.js lifecycle management, and DOM updates.
 
 ---
-
-## How to Run the Application
-1. Open a terminal (PowerShell, Command Prompt, or bash) and enter the project directory:
-```bash
-   cd final_project
    
