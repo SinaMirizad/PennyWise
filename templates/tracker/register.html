@@ -1,0 +1,64 @@
+{% extends "tracker/layout.html" %}
+
+{% block title %}Create Account &mdash; PennyWise{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-sm-8 col-md-6 col-lg-5">
+            <div class="card border-0 shadow-sm p-4">
+                <h3 class="fw-bold text-center mb-1">Create Account</h3>
+                <p class="text-center text-muted small mb-4">Start organizing your personal finances today</p>
+
+                {% if form.errors %}
+                    <div class="alert alert-danger py-2 small">
+                        Please correct the errors indicated below.
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                            <div class="text-danger small mt-1">{{ form.username.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Email Address</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger small mt-1">{{ form.email.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Password</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}
+                            <div class="text-danger small mt-1">{{ form.password.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Confirm Password</label>
+                        {{ form.confirmation }}
+                        {% if form.confirmation.errors %}
+                            <div class="text-danger small mt-1">{{ form.confirmation.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold">Register</button>
+                </form>
+
+                <div class="text-center mt-3 small text-muted">
+                    Already registered? <a href="{% url 'login' %}" class="text-decoration-none">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
